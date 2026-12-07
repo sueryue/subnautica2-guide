@@ -184,7 +184,13 @@ window.S2DATA = {
       creatures: ["Shiver Leviathan"],
       desc: "Lightless open water beyond the map edge — nothing here but pack-hunting leviathans." ,
       region: "Void"
-      }
+      },
+    { id: "tar-flats", name: "Tar Flats", icon: "🟤", depth: "420 – 540 m", danger: "caution", resources: ["Towershroom", "Methane Clathrate"], creatures: ["Tar Crab", "Tar Eel"], desc: "Southern Tar Delta beyond the Shattered Dam: open sand with Towershrooms and construction remains from the Trident expedition.", advice: "Shattered Dam marks the boundary; the Axum Shed nearby holds the Tadpole Depth Module Mk. 2 recipe card.", region: "Tar Delta", source: "https://wiki.subnautica.com/sn2/Great_Jaw_Farms", verified: "2026-12-07" },
+    { id: "homestead-ruins", name: "Homestead Ruins", icon: "🏚️", depth: "Tar Delta", danger: "caution", resources: [], creatures: ["Tar Crab"], desc: "Eastern Tar Delta: smaller, unusually dry farms and abandoned structures left by the Axum.", advice: "Dried-up Great Jaw farms here contrast with the living ones in Great Jaw Farms.", region: "Tar Delta", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "tar-trenches", name: "Tar Trenches", icon: "🕳️", depth: "Tar Delta", danger: "danger", resources: ["Hydraulic Bulbs"], creatures: ["Tar Eel"], desc: "Central Tar Delta, north of the flats: underwater channels filled with purple bioluminescent growth.", advice: "Collector Leviathan patrols the surrounding area — watch and listen before entering.", region: "Tar Delta", source: "https://games.gg/zh-CN/subnautica-2/guides/深海迷航2焦油三角洲攻略生物群落遗迹与探索", verified: "2026-12-07" },
+    { id: "great-jaw-farms", name: "Great Jaw Farms", icon: "🦪", depth: "420 – 540 m", danger: "danger", resources: ["Tar Graphene", "Caustic Lye Cluster"], creatures: ["Great Jaw", "Tar Eel", "Tar Crab", "Towershroom"], desc: "Northwestern Tar Delta: Great Jaws cultivated and harvested by the Axum, kept alive by a heavy tar flow.", advice: "Great Jaw resources now respawn. A dead Great Jaw here holds Tar Graphene for the Mk. 2 depth module.", region: "Tar Delta", source: "https://wiki.subnautica.com/sn2/Great_Jaw_Farms", verified: "2026-12-07" },
+    { id: "collection-zone", name: "Collection Zone", icon: "🛢️", depth: "Tar Delta (deepest)", danger: "extreme", resources: [], creatures: ["Collector Leviathan", "Tar Eel"], desc: "Northeastern Tar Delta and its deepest area, where tar gathers into a vast lake. Home to multiple Collectors.", advice: "The strongest threats in the region concentrate here — go in with a clear objective.", region: "Tar Delta", source: "https://games.gg/zh-CN/subnautica-2/guides/深海迷航2焦油三角洲攻略生物群落遗迹与探索", verified: "2026-12-07" }
+    
   ],
 
   /* ---------------- CREATURES (by threat tier) ---------------- */
@@ -573,7 +579,12 @@ window.S2DATA = {
     { id: "bloom-node", name: "Bloom Node", icon: "🦠", tier: "flora", hostile: false, biome: "Titan Rockbore",
       desc: "Infected juvenile Angel Comb that shuttles nutrients and virus between the rockbore and nearby cankers." },
     { id: "bloom-sap", name: "Bloom Sap", icon: "🦠", tier: "flora", hostile: false, biome: "Oxygen vents & crates",
-      desc: "A water slug trapped in hardened bacterial resin; clearing it with a resonator frees the slug." }
+      desc: "A water slug trapped in hardened bacterial resin; clearing it with a resonator frees the slug." },
+    { id: "snorkelback", name: "Snorkelback", icon: "🐋", tier: "large", hostile: false, biome: "Tar Delta", desc: "Large, docile creature introduced in Tar Trek. Players can grab on and ride it.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "tar-eel", name: "Tar Eel", icon: "🐍", tier: "medium", hostile: true, biome: "Tar Delta", desc: "Aggressive new threat in Tar Delta, appearing in both adult and juvenile forms.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "tar-crab", name: "Tar Crab", icon: "🦀", tier: "small", hostile: false, biome: "Great Jaw Farms / Tar Flats", desc: "New lifeform listed in Tar Delta biomes by the Subnautica Wiki.", source: "https://wiki.subnautica.com/sn2/Great_Jaw_Farms", verified: "2026-12-07" },
+    { id: "towershroom", name: "Towershroom", icon: "🍄", tier: "small", hostile: false, biome: "Tar Flats / Great Jaw Farms", desc: "Tall fungal lifeform characteristic of Tar Flats; listed among Great Jaw Farms lifeforms.", source: "https://wiki.subnautica.com/sn2/Great_Jaw_Farms", verified: "2026-12-07" }
+    
   ],
 
   /* ---------------- CRAFTING / RECIPES (real EA recipes) ---------------- */
@@ -785,6 +796,13 @@ window.S2DATA = {
       source: "https://allthings.how/subnautica-2-early-food-guide-best-fish-recipes-and-the-digestion-fix/",
       ingredients: [{ name: "Fibrous Pulp", qty: 2 }],
       desc: "+20 food. A reliable early meal once you can harvest pulp." },
+    { id: "tadpole-depth-module-mk2", name: "Tadpole Depth Module Mk. 2", icon: "🔧", station: "Modification Station", category: "Vehicle Upgrades", source: "https://www.indiatimes.com/game-guides/subnautica-2-tadpole-depth-module-mk-2-guide-where-to-find-the-blueprint-and-how-to-craft-the-800m-upgrade/articleshow/136402357.html", ingredients: [{ name: "Tadpole Depth Module Mk. 1", qty: 1 }, { name: "Troilite", qty: 4 }, { name: "Tar Graphene", qty: 4 }], desc: "Raises the Tadpole safe diving limit from 450 m to 800 m. Does not stack with Mk. 1 — replaces it. Recipe card found in the Axum Shed at ~355 m after Karakorum Power Plant is powered on.", verified: "2026-12-07" },
+    { id: "resource-crusher", name: "Resource Crusher", icon: "⚙️", station: "Fabricator", category: "Base", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", ingredients: [], desc: "Base-exterior structure that slowly breaks large resource deposits into ordinary crafting materials. Use FROG to move heavy resources to it.", verified: "2026-12-07" },
+    { id: "alterra-emt", name: "Alterra EMT (Energy Manipulation Tool)", icon: "🔌", station: "Fabricator", category: "Tools", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", ingredients: [], desc: "Handheld tool that interacts with objects that previously could not be used.", verified: "2026-12-07" },
+    { id: "radiothermal-generator", name: "Radiothermal Generator", icon: "☢️", station: "Fabricator", category: "Base", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", ingredients: [], desc: "New base power facility introduced in Tar Trek.", verified: "2026-12-07" },
+    { id: "round-room", name: "Round Room", icon: "🏠", station: "Fabricator", category: "Base", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", ingredients: [], desc: "Habitat module with curved walls, windows, hatch and lock. Glass End Cap available for corridors.", verified: "2026-12-07" },
+    { id: "ultra-high-capacity-air-tank", name: "Ultra High Capacity Air Tank", icon: "🫧", station: "Fabricator", category: "Tools", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", ingredients: [], desc: "New recipe: raises maximum air tank capacity to 225.", verified: "2026-12-07" }
+    
   ],
 
   /* ---------------- VEHICLES ---------------- */
@@ -814,7 +832,9 @@ window.S2DATA = {
     { id: "mech-suit", name: "Mech Suit", icon: "🤖", status: "planned", depth: "Deep high-pressure",
       desc: "A heavy walking combat / engineering suit for deep, high-pressure work. Confirmed for a post-launch update.",
       cmp: { depth: "Deep high-pressure", speed: "TBD (Early Access)", storage: "Tool mounts", modules: "—", mobility: "Walk (heavy)", verdict: "Coming post-launch. Heavy combat / engineering suit for the abyss." },
-      modules: [], tbd: true }
+      modules: [], tbd: true },
+    { id: "frog-chassis", name: "FROG Chassis", icon: "🦿", status: "available", depth: "Tar Delta", desc: "Walking chassis for the Tadpole added in Tar Trek: walk, jump, climb, hover with thrusters. Dash for speed, Punch breaks obstacles, Gravity Arm picks up and throws heavy objects. Sprinting and thrust build heat; overheating briefly stuns.", source: "https://particle.news/story/subnautica-2s-tar-trek-update-adds-new-tar-delta-and-mech-chassis", verified: "2026-12-07", note: "Distinct from the existing Seafrog Chassis entry — relationship not confirmed; kept separate." }
+    
   ],
 
   /* ---------------- BASE BUILDING ---------------- */
@@ -1135,7 +1155,10 @@ window.S2DATA = {
     /* --- Added from PC Gamer / GameRant (EA 2026) --- */
     { id: "lucifer-rotsac", name: "Lucifer Rotsac", icon: "🍄", rarity: 3, group: "biological",
       uses: "Harvested to produce Rubber for fins, air tanks and the Air Bladder.",
-      locations: "Lucifer Rotsac flora growing on the seabed and cave walls." }
+      locations: "Lucifer Rotsac flora growing on the seabed and cave walls." },
+    { id: "methane-clathrate", name: "Methane Clathrate", icon: "🧊", rarity: 4, group: "mineral", uses: "New carryable resource in Tar Delta; processed into biofuel.", locations: "Tar Delta.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "tar-graphene", name: "Tar Graphene", icon: "⬛", rarity: 5, group: "mineral", uses: "Required for Tadpole Depth Module Mk. 2 (4 units).", locations: "Around the Alien Ruins / Great Jaw Farms — found on purple growths inside a dead Great Jaw, with more in surrounding smaller dead Great Jaws.", source: "https://www.pcgamer.com/uk/games/survival-crafting/subnautica-2-tar-graphene-location/", verified: "2026-12-07" }
+    
   ],
 
   /* ---------------- ADAPTATIONS & BIOMODS ---------------- */
@@ -1169,7 +1192,11 @@ window.S2DATA = {
       how: "Unlocked through the Angel Comb DNA tree and story progression." },
     { id: "sea-skimmer", name: "Sea Skimmer", icon: "🌊", type: "Biomod",
       effect: "A passive skill that increases swim speed while you are close to the seabed — a big boost to ground-level exploration and gathering.",
-      how: "Install at the Bio Lab in the Welcome Center." }
+      how: "Install at the Bio Lab in the Welcome Center." },
+    { id: "hard-skull", name: "Hard Skull", icon: "🪨", type: "DNA", effect: "Makes the head tougher.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "bubble-trail", name: "Bubble Trail", icon: "🫧", type: "DNA", effect: "Leaves a trail of breathable bubbles behind you.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "porpoising", name: "Porpoising", icon: "🐬", type: "DNA", effect: "Lets you leap out of the water like a porpoise.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" }
+    
   ],
 
   /* ---------------- WALKTHROUGH & PROGRESSION (IGN + GameWith, EA 2026) ---------------- */
