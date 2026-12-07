@@ -1,0 +1,178 @@
+# Subnautica 2 Guide — Full Entry Index
+
+## Creatures
+
+- World Tree
+- Collector Leviathan
+- Shiver Leviathan
+- Great Jaw
+- Deepwing Brooder
+- Marrowbreach
+- Needler Mango
+- Twin Sitaray
+- Cerathecan
+- Sandspear
+- Bullethead
+- Surge Jelly
+- Epicurean
+- Houndgar
+- Hammerhead
+- Coral Crab
+- Reef Grazer
+- Hycean
+- Foureye
+- Tongue Thief
+- Shiver Male
+- Titan Rockbore
+- Nibbler Mango
+- Bloom Parasite
+- Electric Geordie
+- Angel Comb
+- Blackthorn
+- Bluemoon
+- Flash Slug
+- Geordie
+- Halfmoon
+- Harvestmoon
+- Hoverthorn
+- Pneuma
+- Jelly Ring
+- Jetocaris
+- Pelagic Ghost
+- Periscopic Clowncrab
+- Water Slug
+- Waxmoon
+- Crimson Shrimp
+- Fluttertail
+- Locust
+- Lyre
+- Microshrimp
+- Mirror Halfmoon
+- Teal Cycloplet
+- Eyeball Sponge
+- Crab Teratoma
+- Branching Coral
+- Cage Gorgon
+- Coral Dome
+- Curtain Gorgon
+- Dragon's Scale Coral
+- Listening Gorgon
+- Oblast Coral
+- Radiator Coral
+- Whip Gorgon
+- BFJ
+- Jelly Lei
+- Necrolei
+- Stagged Mephit
+- Mimic Pylon
+- Acid Raion
+- Donut of Worms
+- Donut, No Worms
+- Progress Raion
+- Aeroshell Sponge
+- Amphora Sponge
+- Apocalypse Sponge
+- Jack Sponge
+- Macaron Sponge
+- Pebbled Sporal
+- Popover Sporal
+- Teal Sporal
+- Toxic Sponge
+- Cabbage Shootroot
+- Cradle Shootroot
+- Cherimoya Rotsac
+- Dangling Salp
+- Hecaton Tunic
+- Lucifer Rotsac
+- Oxygen Tunic
+- Witch Hand
+- Blister Oolapu
+- Same Stack
+- Awnworm
+- Fridge Worm
+- Empedocles' Kelp
+- Feather Kelp
+- Fern Kelp
+- False Fission Drum
+- Tallshroom
+- Wort Wort
+- Freesia Flower
+- Bloom Biofilm
+- Bloom Canker
+- Bloom Core
+- Bloom Node
+- Bloom Sap
+
+## Biomes
+
+- Starting Shallows
+- Stone Pillar Shallows
+- Camp One Shallows
+- Coral Reef
+- Old Habitat (Jellyfish Wastes)
+- Necrolei Forest
+- Crag Canyons
+- Infested Caves
+- Thermal Vents
+- Cicada Wreck
+- Sulfur Pyres (Boneyard)
+- Red Grass Mesa
+- Sparse Plains
+- Axum Spire
+- Ancient Turbine (Karakorum Plant)
+- Abyssal Trench
+- Roots Canyon
+- Axum Quarry
+- Alien Ruins
+- Metal Farms
+- The Cliff
+- The Void
+
+## Resources
+
+- Titanium
+- Quartz
+- Copper
+- Salt
+- Silver
+- Lead
+- Sulfur
+- Celestine
+- Fiber Mesh
+- Rubber (Sea Stars)
+- Acidic Raion Pouch
+- Necrolei Cysts
+- Water Slug
+- Nutrient Block
+- Titanium Ingot
+- Copper Ingot
+- Silver Ingot
+- Plasteel Ingot
+- Glass
+- Copper Wire
+- Wiring Kit
+- Mild Acid
+- Strong Acid
+- Coral Tube Sample
+- Alien Conduit Crystal
+- System Chip
+- Basic Battery
+- Gold
+- Lithium
+- Enameled Glass
+- Grease
+- Strontium
+- Advanced Wiring Kit
+- Dedicated Core
+- Triolite
+- Creature Enamel
+- Axum Bacterial Cultures
+- Troilite
+- Lucifer Rotsac
+
+## Vehicles
+
+- Tadpole
+- Seafrog Chassis
+- Mobile-Base Submarine
+- Mech Suit

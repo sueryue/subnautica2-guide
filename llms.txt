@@ -1,0 +1,29 @@
+# Subnautica 2 Guide
+
+> Fan-made strategy hub for Subnautica 2 (Early Access, 2026). Data compiled from community wiki, official Steam page and early-access guides; every recipe carries a source field.
+
+## Boards
+
+- [Biomes](https://subnautica2-guide.com/biomes.html): 22 biomes mapped by depth and danger tier.
+- [Creatures](https://subnautica2-guide.com/creatures.html): 100 cataloged creatures.
+- [Crafting](https://subnautica2-guide.com/crafting.html): 44 craftable recipes with per-recipe source attribution.
+- [Vehicles](https://subnautica2-guide.com/vehicles.html): 4 vehicles with progression steps.
+- [Base Building](https://subnautica2-guide.com/base-building.html): habitat modules and power layout.
+- [Resources](https://subnautica2-guide.com/resources.html): 39 resource types.
+- [Adaptations](https://subnautica2-guide.com/adaptations.html): 10 adaptation entries.
+- [Tips](https://subnautica2-guide.com/tips.html): 76 beginner tips.
+- [Walkthrough](https://subnautica2-guide.com/walkthrough.html): 6-stage early route.
+- [Story](https://subnautica2-guide.com/story.html): lore and narrative.
+- [Multiplayer](https://subnautica2-guide.com/multiplayer.html): up to 4 players, cross-platform.
+- [Map](https://subnautica2-guide.com/map.html): interactive map reference.
+- [About & FAQ](https://subnautica2-guide.com/about.html): data sources and verification policy.
+
+## Facts
+
+- Setting: planet PROTEUS, M05 binary system. Ship: CICADA.
+- Subnautica 2 is in Early Access; specifics may change before full release.
+- Entries flagged `tbd: true` are planned or unconfirmed.
+
+## Source
+
+Data: https://github.com/sueryue/subnautica2-guide (assets/js/data.js)
