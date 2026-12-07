@@ -27,7 +27,9 @@
 
 ### 痛点
 
-每次域名变更都要人工改 51+ 处散落在页面里的硬编码 URL。历史上 `efa2fdf` 已把 canonical/sitemap/og 改到自定义域名，却又回退到 github.io——证明人工同步不可靠，靠人记着改必然再次漂移。搜索引擎收到的信号自相矛盾，自定义域名永远被当成镜像。
+**事实（seen）**：CNAME 指向 `subnautica2-guide.com`，但 18 个页面的 canonical、18 个 og:url、15 条 sitemap loc 全部写成 `sueryue.github.io/subnautica2-guide/...`，合计 51 处与 CNAME 不一致。提交 `efa2fdf` 的标题为「Point canonical/sitemap/og URLs to custom domain」，而当前 main 快照中这些 URL 仍是 github.io——两者状态相反，回退发生的时间与原因未在历史中查明。
+
+**伤害（inferred）**：搜索引擎可能把自定义域名与 github.io 路径视为两个来源，自定义域名的索引信号被削弱。
 
 ### 狠愿目标
 
@@ -49,7 +51,9 @@
 
 ### 痛点
 
-data.js 已增长到 creatures 100 / crafting 44，但首页仍写死 19 / 25，偏差 81 / 19。这不是一次笔误，而是「改数据不改页面」的系统性失效：每次内容扩充都会立刻制造新的错误数字，站点自我描述的可信度归零。人工同步数字这一步从未真正发生过。
+**事实（seen）**：`data.js` 中 creatures 数组 100 项、crafting 44 项、tips 76 项、biomes 22 项；`index.html` 与 `.v_index.html` 的 stat 块分别写死 `19`、`25`、`22`、`4`。creatures 差 81、crafting 差 19。提交 `8f14740` 的标题含「reconcile with live content (creatures=100, crafting=44, tips=76)」，说明数据规模曾被有意识更新，但两页 stat 未同步。
+
+**伤害（inferred）**：访客看到的站点自述数字与实际内容量不符；后续每次 data.js 扩充都可能重复产生同类偏差。
 
 ### 狠愿目标
 
@@ -71,7 +75,9 @@ data.js 已增长到 creatures 100 / crafting 44，但首页仍写死 19 / 25，
 
 ### 痛点
 
-sitemap 需人工维护，结果是 18 个 HTML 只收录 15 个，漏掉 `easter-eggs.html` 与 `updates.html`；15 条 loc 全部指向错误的 github.io 路径；15 条 lastmod 全部写死 `2026-08-29`，与真实提交 `2026-09-01` 不符——虚构日期直接违背事实准确性铁律。三处问题同一根因：sitemap 是手抄的。
+**事实（seen）**：仓库共 18 个 HTML；sitemap 15 条 loc，未包含 `easter-eggs.html` 与 `updates.html`（`.v_index.html` 为隐藏预览页，不在统计范围）。15 条 loc 全部指向 github.io 路径，与 CNAME 不一致。15 条 lastmod 同为 `2026-08-29`，而 main 最新提交日期为 `2026-09-01`（`f723b7b`），相差 3 天。成因未在仓库中记录。
+
+**伤害（inferred）**：新增页面若不同步登记就会漏收；lastmod 与实际提交时间不符会误导抓取优先级。未将成因断言为「手抄」。
 
 ### 狠愿目标
 
