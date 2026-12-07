@@ -29,7 +29,20 @@
 
 **事实（seen）**：CNAME 指向 `subnautica2-guide.com`，但 18 个页面的 canonical、18 个 og:url、15 条 sitemap loc 全部写成 `sueryue.github.io/subnautica2-guide/...`，合计 51 处与 CNAME 不一致。提交 `efa2fdf` 的标题为「Point canonical/sitemap/og URLs to custom domain」，而当前 main 快照中这些 URL 仍是 github.io——两者状态相反，回退发生的时间与原因未在历史中查明。
 
-**伤害（inferred）**：搜索引擎可能把自定义域名与 github.io 路径视为两个来源，自定义域名的索引信号被削弱。
+**伤害（seen）**：Google Search Console 报告（用户 2026-12-07 提供）——网页因「备用网页（有适当的规范标记）」与「网页会自动重定向」两类新原因无法编入索引。前者是 canonical 指向 github.io、而页面实际由自定义域名提供服务时的典型判定；后者与 GitHub Pages 对 github.io 路径的重定向行为一致。
+
+**伤害（inferred）**：自定义域名的索引信号被削弱，受影响页面不出现在 Google 结果中。
+
+### 修复方案（针对推断伤害，优先级最高）
+
+前提：`deploy.py` 当前只做 Contents API 上传，没有构建阶段。三项修复统一新增 `build/` 目录，并在 `deploy.py` 收集文件前依次调用。
+
+1. 新增 `build/config.py`，定义唯一常量 `SITE_ORIGIN = "https://subnautica2-guide.com"`。
+2. 新增 `build/sync_urls.py`：遍历所有 `.html` 与 `sitemap.xml`，把 `https://sueryue.github.io/subnautica2-guide/` 替换为 `SITE_ORIGIN + "/"`。只改 URL 字面量，不碰其他内容。
+3. 在 `deploy.py` 第 40 行「collect files」之前调用 `sync_urls.py`，作为发布门禁。
+4. 验收：扩展 `audit_sn2.js` 后输出「非自定义域名 URL 计数 = 0」「硬编码 github.io 字符串 = 0」，且内链失效仍为 0。
+
+代价：源文件就地改写；先提交快照以便回滚。不改 CNAME、相对链接、AdSense 脚本。
 
 ### 狠愿目标
 
@@ -55,6 +68,17 @@
 
 **伤害（inferred）**：访客看到的站点自述数字与实际内容量不符；后续每次 data.js 扩充都可能重复产生同类偏差。
 
+### 修复方案（针对推断伤害）
+
+复用痛点的体检逻辑，把「读数组长度」从审计脚本提升为构建步骤：
+
+1. 新增 `build/sync_stats.py`：用 Node `vm` 加载 `assets/js/data.js`（`audit_sn2.js` 已有可复用实现），取 creatures / crafting / tips / biomes 的 `.length`。
+2. 在 `index.html` 与 `.v_index.html` 的 stat 块给数字加标记（如 `data-stat="creatures"`），构建期由脚本写入真实值。保留 DOM 结构与视觉样式。
+3. 在 `deploy.py` 上传前调用 `sync_stats.py`，确保每次发布数字与 data.js 同步。
+4. 验收：脚本比对数组长度 vs 页面 stat 差异项 = 0；stat 区写死数字字面量 = 0；两页均通过。
+
+不改 data.js 任何条目；不编造数字；测不到写「未知」。
+
 ### 狠愿目标
 
 让页面里所有统计数字（creatures / recipes / biomes / tips 等）在构建期由 `window.S2DATA` 数组长度直接算出，写死数字归零。data.js 任何条目增删后，全站数字自动同步，人工改数字的步骤从 N 次归零，数据变更到页面可见的延迟归零。
@@ -79,6 +103,19 @@
 
 **伤害（inferred）**：新增页面若不同步登记就会漏收；lastmod 与实际提交时间不符会误导抓取优先级。未将成因断言为「手抄」。
 
+### 修复方案（针对推断伤害）
+
+与痛点 1 共用 `SITE_ORIGIN`，避免二次漂移：
+
+1. 新增 `build/gen_sitemap.py`：扫描仓库根目录 `*.html`，排除 `.v_index.html`（隐藏预览页），生成 sitemap 条目。
+2. loc 由 `SITE_ORIGIN + "/" + 文件名` 生成，与 canonical 同源。
+3. lastmod 取该页面文件的 `git log -1 --format=%cs -- <file>`；无提交记录则留空并标注「未知」，禁止写死。
+4. changefreq / priority 规则沿用现有 15 条，不做主观调整。
+5. 在 `deploy.py` 上传前调用，覆盖生成 `sitemap.xml`。
+6. 验收：`NOT IN SITEMAP: 0`、`GHOST LOCS: 0`、loc 数 = 17、`loc≠canonical` = 0、`lastmod≠git提交日期` = 0。
+
+不引入新重型依赖（Python 标准库 + 现有 Node 即可）。
+
 ### 狠愿目标
 
 sitemap 在构建期由页面文件集 + git 提交时间自动生成：新增或删除页面后人工维护步骤归零；漏收归零、幽灵归零、loc 与对应页 canonical 不一致归零、lastmod 与真实提交时间不符归零。可索引 17 页全部收录（`.v_index.html` 隐藏预览页排除）。
@@ -95,6 +132,14 @@ sitemap 在构建期由页面文件集 + git 提交时间自动生成：新增�
 
 ---
 
+## 实施顺序建议
+
+1. **痛点 1（优先级最高）**：Search Console 已确认现网索引受损，先修 URL 信号。
+2. 痛点 3：sitemap 与痛点 1 共用 `SITE_ORIGIN`，同批实施可避免两次改同一文件。
+3. 痛点 2：数字同步独立，可随后单独做。
+
+三项共用同一构建入口：`deploy.py` 收集文件前调用 `build/` 脚本。
+
 ## 当前状态
 
-三个愿望的痛点与目标已按「不合理量级」重写。等待用户挑一个（或微调指标）后进入阶段二：worktree 隔离 → 独立盲审 → 裁判防死循环 → 停在分支等放行。
+痛点已改为「事实 + 伤害」分层，三处均附针对推断伤害的修复方案。Search Console 反馈已作为痛点 1 的 seen 级证据写入。等待用户挑一个（或微调指标）后进入阶段二：worktree 隔离 → 独立盲审 → 裁判防死循环 → 停在分支等放行。本文档只写方案，未改站点代码。
