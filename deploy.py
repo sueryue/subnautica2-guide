@@ -17,6 +17,17 @@ BRANCH = "main"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EXTRA_FILES = [".nojekyll"]  # not tracked by git, add explicitly
 
+def run_build():
+    """Regenerate URL signals, stats and sitemap before uploading."""
+    build_dir = os.path.join(ROOT, "build")
+    for script in ("sync_urls.py", "sync_stats.py", "gen_sitemap.py"):
+        r = subprocess.run([sys.executable, os.path.join(build_dir, script)],
+                           cwd=ROOT, capture_output=True, text=True)
+        print((r.stdout or "").strip())
+        if r.returncode != 0:
+            sys.exit("BUILD FAILED %s\n%s" % (script, (r.stderr or "").strip()))
+
+
 def gh_api(method, path, body=None):
     cmd = ["gh", "api", "-X", method, path]
     tf_name = None
@@ -37,10 +48,22 @@ def gh_api(method, path, body=None):
     out = r.stdout.strip()
     return json.loads(out) if out else {}
 
+# 0. build: single-source URL / stats / sitemap
+run_build()
+
 # 1. collect files
 files = []
 ls = subprocess.run(["git","ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+# Prefer git-tracked files; fall back to scanning the work tree so newly
+# created build scripts are uploaded even before they are committed.
 files += [f for f in ls if f not in (".tok", ".nojekyll")]
+tracked = set(ls)
+for dirpath, _dirs, names in os.walk(os.path.join(ROOT, "build")):
+    for n in names:
+        if n.endswith(".py"):
+            rel = os.path.relpath(os.path.join(dirpath, n), ROOT).replace("\\", "/")
+            if rel not in tracked:
+                files.append(rel)
 files += EXTRA_FILES
 files = [f for f in files if os.path.isfile(os.path.join(ROOT, f))]
 print(f"Deploying {len(files)} files to {REPO} (branch {BRANCH})")
