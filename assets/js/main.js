@@ -439,7 +439,7 @@
     var forms = document.querySelectorAll(".global-search");
     var panel = document.getElementById("searchResults");
     if (!forms.length || !panel) return;
-    function close() { panel.classList.remove("open"); panel.innerHTML = ""; }
+    function close() { panel.classList.remove("open"); panel.replaceChildren(); }
     function run(q) {
       q = (q || "").trim().toLowerCase();
       if (q.length < 2) { close(); return; }
@@ -687,7 +687,7 @@
       foundation: { Titanium: 2, Lead: 2 }
     };
     var counts = {}; PIECES.forEach(function (p) { counts[p.id] = 0; });
-    var rates = JSON.parse(JSON.stringify(SEED));
+    var rates = structuredClone(SEED);
     PIECES.forEach(function (p) { if (!rates[p.id]) rates[p.id] = {}; });
 
     var steppersEl = document.getElementById("calcSteppers");
@@ -748,13 +748,13 @@
     });
     var sn1 = document.getElementById("calcSn1");
     if (sn1) sn1.addEventListener("click", function () {
-      rates = JSON.parse(JSON.stringify(SEED));
-      PIECES.forEach(function (p) { if (SN1_REF[p.id]) rates[p.id] = JSON.parse(JSON.stringify(SN1_REF[p.id])); });
+      rates = structuredClone(SEED);
+      PIECES.forEach(function (p) { if (SN1_REF[p.id]) rates[p.id] = structuredClone(SN1_REF[p.id]); });
       renderRates(); renderTally();
     });
     var reset = document.getElementById("calcReset");
     if (reset) reset.addEventListener("click", function () {
-      rates = JSON.parse(JSON.stringify(SEED));
+      rates = structuredClone(SEED);
       PIECES.forEach(function (p) { if (!rates[p.id]) rates[p.id] = {}; });
       PIECES.forEach(function (p) { counts[p.id] = 0; });
       renderSteppers(); renderRates(); renderTally();
@@ -840,8 +840,7 @@
     }
     S2DATA.crafting.forEach(function (r) { layer(r.id); });
 
-    var layers = {};
-    S2DATA.crafting.forEach(function (r) { (layers[layerOf[r.id]] = layers[layerOf[r.id]] || []).push(r); });
+    var layers = Object.groupBy(S2DATA.crafting, function (r) { return layerOf[r.id]; });
     var layerKeys = Object.keys(layers).map(Number).sort(function (a, b) { return a - b; });
 
     // ----- Desktop: absolutely-positioned layered canvas with SVG wires -----
@@ -1076,7 +1075,7 @@
       var groups = ZONES.map(function () { return []; });
       items.forEach(function (it) { groups[it.z].push(it); });
       var html = ZONES.map(function (z, zi) {
-        var g = groups[zi].slice().sort(function (a, b) { return a.d - b.d; });
+        var g = groups[zi].toSorted(function (a, b) { return a.d - b.d; });
         if (!g.length) return "";
         return '<section class="map-zone-sec z-' + z.name.toLowerCase() + '">' +
           '<div class="zone-aside"><span class="zone-name">' + z.name + '</span><span class="zone-depth">' + z.s + "–" + z.e + ' m</span></div>' +
