@@ -827,9 +827,10 @@ window.S2DATA = {
         { id: "scout-ray-chassis", name: "Scout Ray Chassis", icon: "🐟", desc: "A structural chassis built at the Vehicle Fabricator that raises top speed." },
         { id: "haul-chassis", name: "Haul Chassis", icon: "📦", desc: "Adds built-in storage and a passenger seat. Built at the Vehicle Fabricator." }
       ] },
-    { id: "seafrog", name: "Seafrog Chassis", icon: "🦿", status: "available", depth: "Seabed walker",
-      desc: "A Tadpole chassis variant built like an exoskeleton. It walks the seabed on legs — ideal for terrain that punishes swimming and for heavy work.",
-      cmp: { depth: "Seabed walker (shallow terrain)", speed: "TBD — walks, slower than swim", storage: "Shares Tadpole core", modules: 0, modNote: "Seafrog is itself a Tadpole chassis", mobility: "Walk on legs", verdict: "The terrain specialist. Stomps the seafloor and hauls heavy loads where swimming fails." },
+    { id: "seafrog", name: "Seafrog Chassis", aliases: ["FROG Chassis", "Frog Suit"], icon: "🦿", status: "available", depth: "Seabed walker",
+      desc: "A Tadpole chassis built like an exoskeleton — the FROG (Flexible Raniform Orthomimetic Girdle), also called the Frog Suit. It walks the seabed on legs, climbs vertical walls and hovers with thrusters. Tar Trek adds a foldable carry form; ideal for terrain that punishes swimming and for heavy work.",
+      cmp: { depth: "Seabed walker / climbs vertical walls", speed: "TBD — walks, slower than swim", storage: "Shares Tadpole core", modules: 0, modNote: "Seafrog is itself a Tadpole chassis", mobility: "Walk, jump, climb, hover", verdict: "The terrain specialist. Stomps the seafloor and hauls heavy loads where swimming fails. FROG is the same chassis, not a second vehicle." },
+      source: "https://wiki.subnautica.com/sn2/Tadpole_Seafrog_Chassis", verified: "2026-12-08",
       modules: [] },
     { id: "mobile-base", name: "Mobile-Base Submarine", icon: "🚢", status: "planned", depth: "Deep expeditions",
       desc: "A large, drivable submarine that doubles as a redeployable base. Confirmed for a post-launch Early Access update.",
@@ -839,8 +840,6 @@ window.S2DATA = {
       desc: "A heavy walking combat / engineering suit for deep, high-pressure work. Confirmed for a post-launch update.",
       cmp: { depth: "Deep high-pressure", speed: "TBD (Early Access)", storage: "Tool mounts", modules: "—", mobility: "Walk (heavy)", verdict: "Coming post-launch. Heavy combat / engineering suit for the abyss." },
       modules: [], tbd: true },
-    { id: "frog-chassis", name: "FROG Chassis", icon: "🦿", status: "available", depth: "Tar Delta", desc: "Walking chassis for the Tadpole added in Tar Trek: walk, jump, climb, hover with thrusters. Dash for speed, Punch breaks obstacles, Gravity Arm picks up and throws heavy objects. Sprinting and thrust build heat; overheating briefly stuns. Like Scout Ray and Haul, the chassis folds down to a compact carry form and deploys on demand.", source: "https://particle.news/story/subnautica-2s-tar-trek-update-adds-new-tar-delta-and-mech-chassis", verified: "2026-12-07", note: "Distinct from the existing Seafrog Chassis entry — relationship not confirmed; kept separate." }
-    
   ],
 
   /* ---------------- BASE BUILDING ---------------- */
