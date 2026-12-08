@@ -4,13 +4,13 @@
 
 ## Boards
 
-- [Biomes](https://subnautica2-guide.com/biomes.html): 22 biomes mapped by depth and danger tier.
-- [Creatures](https://subnautica2-guide.com/creatures.html): 100 cataloged creatures.
-- [Crafting](https://subnautica2-guide.com/crafting.html): 44 craftable recipes with per-recipe source attribution.
+- [Biomes](https://subnautica2-guide.com/biomes.html): 29 biomes mapped by depth and danger tier.
+- [Creatures](https://subnautica2-guide.com/creatures.html): 104 cataloged creatures.
+- [Crafting](https://subnautica2-guide.com/crafting.html): 50 craftable recipes with per-recipe source attribution.
 - [Vehicles](https://subnautica2-guide.com/vehicles.html): 4 vehicles with progression steps.
 - [Base Building](https://subnautica2-guide.com/base-building.html): habitat modules and power layout.
-- [Resources](https://subnautica2-guide.com/resources.html): 39 resource types.
-- [Adaptations](https://subnautica2-guide.com/adaptations.html): 10 adaptation entries.
+- [Resources](https://subnautica2-guide.com/resources.html): 41 resource types.
+- [Adaptations](https://subnautica2-guide.com/adaptations.html): 25 adaptation entries.
 - [Tips](https://subnautica2-guide.com/tips.html): 76 beginner tips.
 - [Walkthrough](https://subnautica2-guide.com/walkthrough.html): 6-stage early route.
 - [Story](https://subnautica2-guide.com/story.html): lore and narrative.
