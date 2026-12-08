@@ -1,16 +1,16 @@
-"""Render hero stats from data.js array lengths at build time.
+"""Render every count claim in the site from data.js array lengths at build time.
 
-Replaces hardcoded numbers in `.stat .num` blocks with values read from
-window.S2DATA. The stat block markup and visible labels are untouched.
-Mapping:
-  Biomes mapped    -> biomes.length
-  Creatures cataloged -> creatures.length
-  Recipes & gear   -> crafting.length
-  Players in co-op -> literal 4 (game fact, not a data.js array)
+Replaces hardcoded numbers in:
+  - index.html / .v_index.html hero stat blocks
+  - llms.txt board descriptions
+  - FAQPage JSON-LD count answers in board pages
+
+All values come from window.S2DATA. Run via deploy.py (or directly).
 """
 import os
 import re
 import subprocess
+import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROBE = r"""
@@ -18,7 +18,11 @@ const fs=require('fs'),vm=require('vm');
 const c={window:{}};vm.createContext(c);
 vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),c);
 const d=c.window.S2DATA;
-process.stdout.write(JSON.stringify({biomes:d.biomes.length,creatures:d.creatures.length,crafting:d.crafting.length}));
+process.stdout.write(JSON.stringify({
+  biomes:d.biomes.length, creatures:d.creatures.length, crafting:d.crafting.length,
+  resources:d.resources.length, adaptations:d.adaptations.length,
+  tips:d.tips.length, vehicles:d.vehicles.length, walkthrough:d.walkthrough.length
+}));
 """
 out = subprocess.run(
     ["node", "-e", PROBE, os.path.join(ROOT, "assets/js/data.js")],
@@ -26,28 +30,52 @@ out = subprocess.run(
 )
 if out.returncode != 0:
     raise SystemExit("sync_stats: node probe failed\n" + out.stderr.strip())
-import json
 counts = json.loads(out.stdout)
 
-# Patterns keyed by the label text (HTML entity &amp; preserved).
-RULES = [
-    (r'(<div class="stat"><div class="num">)\d+(</div><div class="lbl">Biomes mapped</div>)', counts["biomes"]),
-    (r'(<div class="stat"><div class="num">)\d+(</div><div class="lbl">Creatures cataloged</div>)', counts["creatures"]),
-    (r'(<div class="stat"><div class="num">)\d+(</div><div class="lbl">Recipes &amp; gear</div>)', counts["crafting"]),
+STAT_RULES = [
+    (r'(<div class="stat"><div class="num">)\d+(</div><div class="lbl">Biomes mapped</div>)', "biomes"),
+    (r'(<div class="stat"><div class="num">)\d+(</div><div class="lbl">Creatures cataloged</div>)', "creatures"),
+    (r'(<div class="stat"><div class="num">)\d+(</div><div class="lbl">Recipes &amp; gear</div>)', "crafting"),
+]
+# Players in co-op = 4 is a game fact, not a data.js array; intentionally not synced.
+
+RULES = []
+for page in ("index.html", ".v_index.html"):
+    for pattern, key in STAT_RULES:
+        RULES.append((page, pattern, key))
+
+# llms.txt board list
+RULES += [
+    ("llms.txt", r'(\[Biomes\]\([^)]*\): )\d+( biomes mapped)', "biomes"),
+    ("llms.txt", r'(\[Creatures\]\([^)]*\): )\d+( cataloged creatures)', "creatures"),
+    ("llms.txt", r'(\[Crafting\]\([^)]*\): )\d+( craftable recipes)', "crafting"),
+    ("llms.txt", r'(\[Vehicles\]\([^)]*\): )\d+( vehicles with progression)', "vehicles"),
+    ("llms.txt", r'(\[Resources\]\([^)]*\): )\d+( resource types)', "resources"),
+    ("llms.txt", r'(\[Adaptations\]\([^)]*\): )\d+( adaptation entries)', "adaptations"),
+    ("llms.txt", r'(\[Tips\]\([^)]*\): )\d+( beginner tips)', "tips"),
+    ("llms.txt", r'(\[Walkthrough\]\([^)]*\): )\d+(-stage early route)', "walkthrough"),
+    # FAQPage JSON-LD count answers
+    ("biomes.html",    r'(<script type="application/ld\+json">.*?"text":")\d+( biomes are mapped by depth)', "biomes"),
+    ("creatures.html", r'(<script type="application/ld\+json">.*?"text":"The guide catalogs )\d+( creatures\.)', "creatures"),
+    ("crafting.html",  r'(<script type="application/ld\+json">.*?"text":"There are )\d+( crafting recipes documented\.)', "crafting"),
+    ("resources.html", r'(<script type="application/ld\+json">.*?"text":"The resources board lists )\d+( resource types used)', "resources"),
+    ("tips.html",      r'(<script type="application/ld\+json">.*?"text":"The beginner guide contains )\d+( tips compiled)', "tips"),
+    ("vehicles.html",  r'(<script type="application/ld\+json">.*?"text":"The guide covers )\d+( vehicles with progression)', "vehicles"),
 ]
 
-total = 0
-for name in ("index.html", ".v_index.html"):
-    p = os.path.join(ROOT, name)
-    if not os.path.isfile(p):
+results = {}
+for path, pattern, key in RULES:
+    fp = os.path.join(ROOT, path)
+    if not os.path.isfile(fp):
         continue
-    b = open(p, "rb").read()
+    b = open(fp, "rb").read()
     s = b.decode("utf-8")
-    hits = 0
-    for pattern, value in RULES:
-        s, n = re.subn(pattern, lambda m, v=value: m.group(1) + str(v) + m.group(2), s)
-        hits += n
-    open(p, "wb").write(s.encode("utf-8"))
-    total += hits
-    print("sync_stats: %s %d numbers -> %s" % (name, hits, counts))
-print("sync_stats: %d replacements total" % total)
+    s2, n = re.subn(pattern, lambda m, v=counts[key]: m.group(1) + str(v) + m.group(2), s)
+    if n:
+        open(fp, "wb").write(s2.encode("utf-8"))
+        results[path] = results.get(path, 0) + n
+
+print("sync_stats: counts -> %s" % json.dumps(counts, sort_keys=True))
+for path, n in sorted(results.items()):
+    print("sync_stats: %s %d numbers" % (path, n))
+print("sync_stats: %d replacements total" % sum(results.values()))
