@@ -202,7 +202,10 @@ window.S2DATA = {
       src: "ign-wiki:creatures",
       ignBehavior: "Guards The Abyss and the upper area of the Metal Farms. Attacks on sight; a Tadpole is required to avoid instant death.",
       ignLocation: "The Abyss, Karakorum (Metal Farms)",
-      ignThreat: "leviathan"
+      ignThreat: "leviathan",
+      source: "https://vaagame.com/zh-CN/guides/subnautica-2-tar-trek-update-out-now",
+      verified: "2026-12-08",
+      patchNote: "Tar Trek (EA 2.0): Collector Leviathan fully reworked — behavior and attack patterns changed; more dangerous and less predictable."
       },
     { id: "shiver", name: "Shiver Leviathan", icon: "🦷", tier: "leviathan", hostile: true, biome: "The Void",
       desc: "A pack-hunting leviathan with bulging bony skull and sharp fins — devastating in open water." ,
@@ -216,7 +219,10 @@ window.S2DATA = {
       src: "ign-wiki:creatures",
       ignBehavior: "Closes its mouth if the pink tendrils inside are touched. Several Lithium deposits can be found inside this Leviathan.",
       ignLocation: "Coral Gardens (The Hole)",
-      ignThreat: "leviathan"
+      ignThreat: "leviathan",
+      source: "https://particle.news/story/subnautica-2s-tar-trek-update-adds-new-tar-delta-and-mech-chassis",
+      verified: "2026-12-08",
+      patchNote: "Tar Trek (EA 2.0): Great Jaw returns with updated gameplay and more hiding places; its resources now respawn."
       },
     { id: "deepwing", name: "Deepwing Brooder", icon: "🥚", tier: "leviathan", hostile: true, biome: "Mid-deep waters",
       desc: "A schooling leviathan that swarms down from above and scatters egg-like clusters through the water." ,
@@ -707,7 +713,7 @@ window.S2DATA = {
     { id: "bio-lab", name: "Bio Lab", icon: "🧬", station: "Habitat Builder", category: "Base Parts",
       source: "EA baseline — subnautica2-wiki.net / ali213 EA guide / Steam",
       ingredients: [{ name: "Titanium", qty: 3 }, { name: "Glass", qty: 2 }],
-      desc: "Houses Biomods — active and passive skills such as the Dash ability." },
+      desc: "Houses Biomods — active and passive skills. Dash moved to fins in Tar Trek (EA 2.0)." },
     { id: "noa-terminal", name: "NOA Terminal", icon: "🖥️", station: "Habitat Builder", category: "Base Parts",
       source: "EA baseline — subnautica2-wiki.net / ali213 EA guide / Steam",
       ingredients: [{ name: "Titanium", qty: 2 }, { name: "Copper Wire", qty: 2 }],
@@ -821,9 +827,10 @@ window.S2DATA = {
         { id: "scout-ray-chassis", name: "Scout Ray Chassis", icon: "🐟", desc: "A structural chassis built at the Vehicle Fabricator that raises top speed." },
         { id: "haul-chassis", name: "Haul Chassis", icon: "📦", desc: "Adds built-in storage and a passenger seat. Built at the Vehicle Fabricator." }
       ] },
-    { id: "seafrog", name: "Seafrog Chassis", icon: "🦿", status: "available", depth: "Seabed walker",
-      desc: "A Tadpole chassis variant built like an exoskeleton. It walks the seabed on legs — ideal for terrain that punishes swimming and for heavy work.",
-      cmp: { depth: "Seabed walker (shallow terrain)", speed: "TBD — walks, slower than swim", storage: "Shares Tadpole core", modules: 0, modNote: "Seafrog is itself a Tadpole chassis", mobility: "Walk on legs", verdict: "The terrain specialist. Stomps the seafloor and hauls heavy loads where swimming fails." },
+    { id: "seafrog", name: "Seafrog Chassis", aliases: ["FROG Chassis", "Frog Suit"], icon: "🦿", status: "available", depth: "Seabed walker",
+      desc: "A Tadpole chassis built like an exoskeleton — the FROG (Flexible Raniform Orthomimetic Girdle), also called the Frog Suit. It walks the seabed on legs, climbs vertical walls and hovers with thrusters. Tar Trek adds a foldable carry form; ideal for terrain that punishes swimming and for heavy work.",
+      cmp: { depth: "Seabed walker / climbs vertical walls", speed: "TBD — walks, slower than swim", storage: "Shares Tadpole core", modules: 0, modNote: "Seafrog is itself a Tadpole chassis", mobility: "Walk, jump, climb, hover", verdict: "The terrain specialist. Stomps the seafloor and hauls heavy loads where swimming fails. FROG is the same chassis, not a second vehicle." },
+      source: "https://wiki.subnautica.com/sn2/Tadpole_Seafrog_Chassis", verified: "2026-12-08",
       modules: [] },
     { id: "mobile-base", name: "Mobile-Base Submarine", icon: "🚢", status: "planned", depth: "Deep expeditions",
       desc: "A large, drivable submarine that doubles as a redeployable base. Confirmed for a post-launch Early Access update.",
@@ -833,8 +840,6 @@ window.S2DATA = {
       desc: "A heavy walking combat / engineering suit for deep, high-pressure work. Confirmed for a post-launch update.",
       cmp: { depth: "Deep high-pressure", speed: "TBD (Early Access)", storage: "Tool mounts", modules: "—", mobility: "Walk (heavy)", verdict: "Coming post-launch. Heavy combat / engineering suit for the abyss." },
       modules: [], tbd: true },
-    { id: "frog-chassis", name: "FROG Chassis", icon: "🦿", status: "available", depth: "Tar Delta", desc: "Walking chassis for the Tadpole added in Tar Trek: walk, jump, climb, hover with thrusters. Dash for speed, Punch breaks obstacles, Gravity Arm picks up and throws heavy objects. Sprinting and thrust build heat; overheating briefly stuns.", source: "https://particle.news/story/subnautica-2s-tar-trek-update-adds-new-tar-delta-and-mech-chassis", verified: "2026-12-07", note: "Distinct from the existing Seafrog Chassis entry — relationship not confirmed; kept separate." }
-    
   ],
 
   /* ---------------- BASE BUILDING ---------------- */
@@ -888,7 +893,7 @@ window.S2DATA = {
     { id: "adapt", icon: "🧬", category: "survival", title: "Boost DNA with Adaptations",
       body: "Angel Combs — large pink bulbs — modify your DNA. The Digestion Adaptation lets you eat alien food; Heat Resistance opens searing zones; Endurance expands your inventory." },
     { id: "biomod", icon: "💡", category: "combat", title: "Hunt Biomods and Biobeds",
-      body: "The Welcome Center Bio Lab offers Biomods — active skills like Dash and the passive Oxygen Control. Hidden Colonist Bunkers contain working Biobeds that grant permanent upgrades (extra tool slots, inventory)." },
+      body: "The Welcome Center Bio Lab offers Biomods — active and passive skills such as Oxygen Control. Dash moved to fins in Tar Trek (EA 2.0). Hidden Colonist Bunkers contain working Biobeds that grant permanent upgrades (extra tool slots, inventory)." },
     { id: "leviathan", icon: "🦈", category: "combat", title: "Beware the Leviathans",
       body: "Flares scare most creatures, but true Leviathans — the World Tree, Collector, Shiver and Great Jaw — must be avoided. In the Tadpole the vehicle takes the hit, not your character, so maneuver carefully." },
     { id: "demolish", icon: "♻️", category: "building", title: "Demolish to relocate",
@@ -1010,7 +1015,7 @@ window.S2DATA = {
     { id: "beacon-territory", icon: "📍", category: "coop", title: "Beacon Leviathan territory for co-op",
       body: "Drop beacons at the edge of a Leviathan's territory so teammates know where the danger zone begins. Beacons render through terrain, making them perfect co-op hazard markers." },
     { id: "dash-seaglide", icon: "💨", category: "mobility", title: "Equip Dash or build a Seaglide before deep dives",
-      body: "Fleeing is almost always safer than fighting. A Dash Biomod (or the Seaglide) halves travel time and lets you escape pursuit. Equip one on foot too." },
+      body: "Fleeing is almost always safer than fighting. A Dash (now a fin ability) or the Seaglide halves travel time and lets you escape pursuit. Equip one on foot too." },
     { id: "great-jaw-shell", icon: "🦪", category: "survival", title: "Great Jaw: scan the shell, never the mouth",
       body: "The Great Jaw is a stationary ambush leviathan. Approach only to scan its shell exterior — never swim inside its mouth, where an Oxygen Generator hides." },
     { id: "scan-unlocks", icon: "🧬", category: "exploration", title: "Scanning unlocks recipes, not just lore",
@@ -1172,9 +1177,11 @@ window.S2DATA = {
     { id: "endurance", name: "Endurance", icon: "💪", type: "DNA",
       effect: "Expands your personal inventory capacity.",
       how: "Discovered on Angel Combs and through story progression." },
-    { id: "dash", name: "Dash", icon: "💨", type: "Biomod",
-      effect: "An active skill that dashes you through the water — great for dodging predators.",
-      how: "Install at the Bio Lab in the Welcome Center (recommended early pick)." },
+    { id: "dash", name: "Dash", icon: "💨", type: "Fin ability",
+      effect: "An active dash for rapid movement — great for dodging predators.",
+      how: "Tar Trek (EA 2.0): moved out of Biomods — available with any equipped fins.",
+      source: "https://vaagame.com/zh-CN/guides/subnautica-2-tar-trek-update-out-now",
+      verified: "2026-12-08" },
     { id: "oxygen-control", name: "Oxygen Control", icon: "🫁", type: "Biomod",
       effect: "A passive skill that slows oxygen drain while you are idle.",
       how: "Install at the Bio Lab in the Welcome Center." },
@@ -1193,9 +1200,9 @@ window.S2DATA = {
     { id: "sea-skimmer", name: "Sea Skimmer", icon: "🌊", type: "Biomod",
       effect: "A passive skill that increases swim speed while you are close to the seabed — a big boost to ground-level exploration and gathering.",
       how: "Install at the Bio Lab in the Welcome Center." },
-    { id: "hard-skull", name: "Hard Skull", icon: "🪨", type: "DNA", effect: "Makes the head tougher.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
-    { id: "bubble-trail", name: "Bubble Trail", icon: "🫧", type: "DNA", effect: "Leaves a trail of breathable bubbles behind you.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
-    { id: "porpoising", name: "Porpoising", icon: "🐬", type: "DNA", effect: "Lets you leap out of the water like a porpoise.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" }
+    { id: "hard-skull", name: "Hard Skull", icon: "🪨", type: "Biomod", effect: "Makes the head tougher.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "bubble-trail", name: "Bubble Trail", icon: "🫧", type: "Biomod", effect: "Leaves a trail of breathable bubbles behind you.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" },
+    { id: "porpoising", name: "Porpoising", icon: "🐬", type: "Biomod", effect: "Lets you leap out of the water like a porpoise.", how: "One of three biomods added in Tar Trek; also unlockable via story objectives.", source: "https://zh.vgtimes.com/176521-subnautica-2-tar-trek-update-everything-new-in-early-access-2.0.html", verified: "2026-12-07" }
     
   ],
 
